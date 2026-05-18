@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Audio Player</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f4f4f4;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        padding: 20px;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+        background-color: #0078d4;
+        color: white;
+        cursor: pointer;
+        border-radius: 8px;
+    }
+
+    button:hover {
+        background-color: #005fa3;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Vocabulary Audio Player</h1>
+
+<div class="grid" id="buttons"></div>
+
+<script>
+    const container = document.getElementById("buttons");
+
+    for (let i = 1; i <= 50; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = "Word " + i;
+
+        btn.onclick = function () {
+            let audio = new Audio(i + ".mp3");
+            audio.play();
+        };
+
+        container.appendChild(btn);
+    }
+</script>
+
+</body>
+</html>
